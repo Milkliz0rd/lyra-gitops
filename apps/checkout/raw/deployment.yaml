@@ -5,11 +5,11 @@ metadata:
   labels:
     app: checkout
 spec:
-  replicas: 2
+  replicas: 6
   selector:
     matchLabels:
       app: checkout
-  template:                  
+  template:
     metadata:
       labels:
         app: checkout
