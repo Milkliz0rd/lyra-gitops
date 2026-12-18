@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: checkout
+  name: checkout-staging
   namespace: argocd
 spec:
   project: default
@@ -11,8 +11,10 @@ spec:
     path: apps/checkout/overlays/staging
   destination:
     server: https://kubernetes.default.svc
-    namespace: default
+    namespace: lyra-staging
   syncPolicy:
     automated:
       prune: true
       selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
